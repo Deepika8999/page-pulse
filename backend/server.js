@@ -10,8 +10,10 @@ app.use(express.json());
 
 app.use("/analyze", analyzeRoute);
 
+app.use(express.static(path.join(__dirname, "../frontend")));
+
 app.get("/", (req, res) => {
-    res.send("Page Pulse API is Running");
+    res.sendFile(path.join(__dirname, "../frontend/index.html"));
 });
 
 const PORT = 3000;
